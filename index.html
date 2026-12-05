@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nexlova | Demo 2 (FlexStart rebuild)</title>
+<meta name="description" content="Nexlova develops advanced AI products, intelligent systems and future-ready technologies.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="main.css" rel="stylesheet">
+<style>
+:root{--default-font:"Inter","Cairo",sans-serif;--heading-font:"Space Grotesk","Cairo",sans-serif;--nav-font:"Inter","Cairo",sans-serif;
+--background-color:#101B2D;--default-color:#dfe6f1;--heading-color:#F4F7FB;--accent-color:#25BFAE;--surface-color:#1A2940;--contrast-color:#07211e;
+--nav-color:#F4F7FB;--nav-hover-color:#42D6C4;--nav-mobile-background-color:#1A2940;--nav-dropdown-background-color:#1A2940;--nav-dropdown-color:#F4F7FB;--nav-dropdown-hover-color:#42D6C4;
+--vio:#7857FF;--cor:#FF7A59;--aqua:#42D6C4;--bd:rgba(255,255,255,.12)}
+[dir=rtl] :root,[dir=rtl]{--heading-font:"Cairo",sans-serif}
+body{background:var(--background-color)}
+.light-background{--background-color:#14223a;--surface-color:#1A2940}
+.dark-background{--background-color:#0b1424;--surface-color:#1A2940}
+.header{background:rgba(16,27,45,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.scrolled .header{--background-color:rgba(16,27,45,.92)}
+.header .logo h1{font-size:26px;letter-spacing:.5px}
+.hero{background:radial-gradient(900px 520px at 85% 15%,rgba(120,87,255,.5),transparent 60%),radial-gradient(700px 520px at 0% 100%,rgba(37,191,174,.4),transparent 60%),radial-gradient(500px 300px at 60% 100%,rgba(255,122,89,.25),transparent 70%),#101B2D}
+.hero h1{background:linear-gradient(90deg,#fff,#42D6C4 55%,#8B6CFF);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:52px}
+.hero p{color:#cfd9e8}
+.hero .btn-get-started{background:linear-gradient(45deg,#25BFAE,#7857FF);border-radius:14px;box-shadow:0 8px 28px rgba(120,87,255,.4);color:#fff}
+.hero .btn-watch-video{color:#F4F7FB}
+.hero .btn-watch-video i{color:var(--aqua)}
+.badge-n{display:inline-block;padding:.4rem 1rem;border:1px solid var(--bd);background:rgba(255,255,255,.07);border-radius:99px;font-size:.85rem;margin-bottom:1rem;color:var(--aqua);align-self:flex-start}
+.phone{width:290px;margin:0 auto;border-radius:42px;border:9px solid #0a0f1a;box-shadow:0 0 0 2px #2b3b57,0 30px 70px rgba(0,0,0,.6),0 0 90px rgba(120,87,255,.45);background:linear-gradient(180deg,#101B2D,#1A2940);padding:34px 12px 18px;animation:flt 5s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-12px)}}
+.phone .t{font:700 16px 'Space Grotesk';color:#fff}.phone .s{font-size:10px;color:#9fb0c8;margin-bottom:12px}
+.pr{display:flex;align-items:center;gap:9px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--bd);margin-bottom:8px;color:#fff;font-size:13px;font-weight:600}
+.pr i{width:28px;height:28px;border-radius:9px;flex:none;display:grid;place-items:center;color:#101B2D;font-style:normal;font-size:15px}
+.pr span{margin-inline-start:auto;font-size:8.5px;font-weight:500;padding:2px 7px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.about .content h3,.section-title h2{color:var(--aqua)}
+.about .content h2{font-size:28px}
+.about .btn-read-more{background:linear-gradient(45deg,#25BFAE,#7857FF);color:#fff;border-radius:14px}
+.glass,.values .card,.stats .stats-item,.services .service-item,.contact .info-item{background:rgba(255,255,255,.06)!important;border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.values .card{padding:32px 24px;text-align:center}
+.values .card .vi{font-size:44px;background:linear-gradient(45deg,var(--aqua),var(--vio));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stats .stats-item{padding:26px}.stats .stats-item i{font-size:40px;margin-inline-end:16px}.stats .stats-item span{font-size:38px;color:#fff}.stats .stats-item p{color:#b6c4da}
+.services .service-item{--ac:#25BFAE;--glow:rgba(37,191,174,.4);padding:36px 28px;height:100%;transition:.25s}
+.services .service-item .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--ac);color:#101B2D;box-shadow:0 0 24px var(--glow);margin-bottom:16px}
+.services .service-item h3{color:#fff}.services .service-item p{color:#c3cfe2}
+.services .service-item:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 14px 40px var(--glow)}
+.services .service-item .read-more{color:var(--ac)!important}
+.services .service-item .tg{display:inline-block;font-size:.75rem;padding:.15rem .65rem;border-radius:99px;border:1px solid var(--ac);color:var(--ac);margin-bottom:.6rem}
+.services .k-nour{--ac:#25BFAE;--glow:rgba(37,191,174,.4)}.services .k-adam{--ac:#FFB547;--glow:rgba(255,181,71,.4)}.services .k-men{--ac:#8B6CFF;--glow:rgba(139,108,255,.4)}.services .k-daw{--ac:#FF6B7A;--glow:rgba(255,107,122,.4)}.services .k-rob{--ac:#42D6C4;--glow:rgba(66,214,196,.4)}.services .k-res{--ac:#FF7A59;--glow:rgba(255,122,89,.4)}
+.cta-band{background:linear-gradient(135deg,rgba(37,191,174,.9),rgba(120,87,255,.95) 60%,rgba(255,122,89,.9));padding:80px 0;text-align:center;color:#fff}
+.cta-band h2{font-size:42px;color:#fff;font-weight:700}.cta-band p{color:#fff}
+.cta-band a{display:inline-block;margin-top:14px;padding:12px 30px;border:2px solid #fff;border-radius:14px;color:#fff;text-decoration:none;font-weight:600}.cta-band a:hover{background:#fff;color:#7857FF}
+.contact .info-item{padding:26px;text-align:center;height:100%}.contact .info-item i{background:linear-gradient(45deg,var(--aqua),var(--vio));color:#fff;border-radius:16px}
+.contact .info-item h3{color:#fff}.contact .info-item p,.contact .info-item a{color:#c3cfe2;text-decoration:none;word-break:break-all}
+.contact .php-email-form{background:rgba(255,255,255,.06)!important;border:1px solid var(--bd);border-radius:20px;box-shadow:none!important}
+.contact .php-email-form input,.contact .php-email-form textarea{background:rgba(255,255,255,.07)!important;color:#fff!important;border:1px solid var(--bd)!important;border-radius:12px}
+.contact .php-email-form a.send{display:inline-block;background:linear-gradient(45deg,#25BFAE,#7857FF);color:#fff;border-radius:14px;padding:12px 34px;font-weight:600;text-decoration:none}
+.footer{background:#0a1220;color:#b6c4da}.footer .sitename,.footer h4{color:#fff}.footer .social-links a{background:rgba(255,255,255,.1);color:#fff}.footer .social-links a:hover{background:var(--accent-color);color:#07211e}
+.lang{background:transparent;border:1px solid var(--bd);color:#F4F7FB;border-radius:10px;padding:.2rem .55rem;font-size:.78rem;margin-inline-start:.2rem}
+.lang.active{background:linear-gradient(45deg,#25BFAE,#7857FF);border-color:transparent}
+.founder{display:flex;gap:1.2rem;align-items:center;padding:28px}
+.founder .av{width:80px;height:80px;border-radius:24px;background:linear-gradient(45deg,#25BFAE,#7857FF);display:grid;place-items:center;font:700 1.7rem 'Space Grotesk';color:#fff;flex:none}
+.orbit{max-width:420px;width:100%;filter:drop-shadow(0 0 30px rgba(120,87,255,.5))}
+@media(max-width:768px){.hero h1{font-size:34px}.cta-band h2{font-size:28px}.founder{flex-direction:column;text-align:center}}
+@media(max-width:1199px){.navmenu .langs{padding:10px 20px}}
+</style>
+</head>
+<body class="index-page">
+<header id="header" class="header d-flex align-items-center fixed-top">
+<div class="container-fluid container-xl position-relative d-flex align-items-center">
+<a href="#hero" class="logo d-flex align-items-center me-auto"><h1 class="sitename">NEXLOVA</h1></a>
+<nav id="navmenu" class="navmenu"><ul>
+<li><a href="#hero" class="active" data-i18n="nav1">Home</a></li>
+<li><a href="#about" data-i18n="nav2">About</a></li>
+<li><a href="#services" data-i18n="nav4">Projects</a></li>
+<li><a href="#research" data-i18n="nav5">Future Projects</a></li>
+<li><a href="#team" data-i18n="nav3">Leadership</a></li>
+<li class="langs"><button class="lang" data-lang="en">EN</button><button class="lang" data-lang="ar">AR</button><button class="lang" data-lang="de">DE</button></li>
+</ul><i class="mobile-nav-toggle d-xl-none bi bi-list"></i></nav>
+<a class="btn-getstarted flex-md-shrink-0" href="#contact" data-i18n="navc">Contact</a>
+</div></header>
+<main class="main">
+<section id="hero" class="hero section dark-background"><div class="container"><div class="row gy-4">
+<div class="col-lg-6 order-2 order-lg-1 d-flex flex-column justify-content-center">
+<span class="badge-n" data-i18n="badge">AI Systems • Products • Research</span>
+<h1 data-aos="fade-up" data-i18n="pTitleShort">Intelligence, built to last.</h1>
+<p data-aos="fade-up" data-aos-delay="100" data-i18n="heroDesc"></p>
+<div class="d-flex flex-column flex-md-row" data-aos="fade-up" data-aos-delay="200">
+<a href="#services" class="btn-get-started"><span data-i18n="ctaProducts">See our products</span> <i class="bi bi-arrow-right"></i></a>
+<a href="#contact" class="btn-watch-video d-flex align-items-center justify-content-center ms-0 ms-md-4 mt-4 mt-md-0"><i class="bi bi-chat-dots"></i><span data-i18n="ctaContact">Get in touch</span></a>
+</div></div>
+<div class="col-lg-6 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+<div class="phone"><div class="t">NEXLOVA</div><div class="s" data-i18n="dashSub"></div>
+<div class="pr"><i style="background:#25BFAE" class="bi bi-whatsapp"></i>Nour<span style="color:#25BFAE" data-i18n="stAvail"></span></div>
+<div class="pr"><i style="background:#FFB547" class="bi bi-mic-fill"></i>Adam<span style="color:#FFB547" data-i18n="stAvail"></span></div>
+<div class="pr"><i style="background:#8B6CFF" class="bi bi-mortarboard-fill"></i>Mentora<span style="color:#8B6CFF" data-i18n="stDev"></span></div>
+<div class="pr"><i style="background:#FF6B7A" class="bi bi-building"></i>Dawwar<span style="color:#FF6B7A" data-i18n="stDev"></span></div>
+<div class="pr"><i style="background:linear-gradient(45deg,#42D6C4,#7857FF)" class="bi bi-robot"></i>Robotics<span style="color:#42D6C4" data-i18n="stRes"></span></div>
+</div></div>
+</div></div></section>
+
+<section id="about" class="about section"><div class="container" data-aos="fade-up"><div class="row gx-0">
+<div class="col-lg-6 d-flex flex-column justify-content-center" data-aos="fade-up" data-aos-delay="200"><div class="content">
+<h3 data-i18n="aKicker">About Nexlova</h3>
+<h2 data-i18n="aTitle"></h2>
+<p data-i18n="aP1"></p>
+<p><strong data-i18n="vTitle"></strong>: <span data-i18n="vP"></span></p>
+<ul class="mt-3 mb-4 ps-3"><li data-i18n="wb1"></li><li data-i18n="wb2"></li><li data-i18n="wb3"></li><li data-i18n="wb4"></li><li data-i18n="wb5"></li></ul>
+<div class="text-center text-lg-start"><a href="#services" class="btn-read-more d-inline-flex align-items-center justify-content-center align-self-center"><span data-i18n="ctaProducts">See our products</span><i class="bi bi-arrow-right"></i></a></div>
+</div></div>
+<div class="col-lg-6 d-flex align-items-center justify-content-center" data-aos="zoom-out" data-aos-delay="200">
+<svg class="orbit" viewBox="0 0 400 400"><defs><linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#42D6C4"/><stop offset="1" stop-color="#7857FF"/></linearGradient><radialGradient id="cg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#7857FF"/></radialGradient></defs>
+<circle cx="200" cy="200" r="60" fill="url(#cg)"/><circle cx="200" cy="200" r="100" fill="none" stroke="url(#og)" stroke-width="2" stroke-dasharray="4 8"/><circle cx="200" cy="200" r="150" fill="none" stroke="url(#og)" stroke-width="2"/><circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255,255,255,.2)"/>
+<circle cx="300" cy="200" r="14" fill="#25BFAE"/><circle cx="130" cy="130" r="14" fill="#FFB547"/><circle cx="110" cy="290" r="14" fill="#8B6CFF"/><circle cx="270" cy="65" r="12" fill="#FF6B7A"/><circle cx="350" cy="260" r="9" fill="#FF7A59"/>
+<text x="200" y="206" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="22" fill="#101B2D">AI</text></svg>
+</div></div></div></section>
+
+<section id="values" class="values section light-background">
+<div class="container section-title" data-aos="fade-up"><h2 data-i18n="pKicker"></h2><p data-i18n-html="pTitle"></p></div>
+<div class="container"><div class="row gy-4">
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="card"><div class="vi"><i class="bi bi-bullseye"></i></div><h3 data-i18n="pt1h"></h3><p data-i18n="pt1"></p></div></div>
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="card"><div class="vi"><i class="bi bi-diagram-3"></i></div><h3 data-i18n="pt2h"></h3><p data-i18n="pt2"></p></div></div>
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="300"><div class="card"><div class="vi"><i class="bi bi-lightning-charge"></i></div><h3 data-i18n="pt3h"></h3><p data-i18n="pt3"></p></div></div>
+</div></div></section>
+
+<section id="stats" class="stats section"><div class="container" data-aos="fade-up" data-aos-delay="100"><div class="row gy-4">
+<div class="col-lg-3 col-md-6"><div class="stats-item d-flex align-items-center w-100 h-100"><i class="bi bi-grid-1x2 flex-shrink-0" style="color:#25BFAE"></i><div><span data-purecounter-start="0" data-purecounter-end="4" data-purecounter-duration="1" class="purecounter">4</span><p data-i18n="sProd">Products</p></div></div></div>
+<div class="col-lg-3 col-md-6"><div class="stats-item d-flex align-items-center w-100 h-100"><i class="bi bi-check2-circle flex-shrink-0" style="color:#FFB547"></i><div><span data-purecounter-start="0" data-purecounter-end="2" data-purecounter-duration="1" class="purecounter">2</span><p data-i18n="stAvail"></p></div></div></div>
+<div class="col-lg-3 col-md-6"><div class="stats-item d-flex align-items-center w-100 h-100"><i class="bi bi-translate flex-shrink-0" style="color:#8B6CFF"></i><div><span data-purecounter-start="0" data-purecounter-end="3" data-purecounter-duration="1" class="purecounter">3</span><p data-i18n="sLang">Languages</p></div></div></div>
+<div class="col-lg-3 col-md-6"><div class="stats-item d-flex align-items-center w-100 h-100"><i class="bi bi-clock-history flex-shrink-0" style="color:#FF6B7A"></i><div><span>24/7</span><p data-i18n="sSup">Always on</p></div></div></div>
+</div></div></section>
+
+<section id="services" class="services section light-background">
+<div class="container section-title" data-aos="fade-up"><h2 data-i18n="nav4">Projects</h2><p data-i18n-html="bTitle"></p></div>
+<div class="container"><div class="row gy-4">
+<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100"><div class="service-item k-nour position-relative"><i class="bi bi-whatsapp icon"></i><span class="tg" data-i18n="stAvail"></span><h3>Nour</h3><p data-i18n="nourP"></p><a href="https://nourbot.online" target="_blank" rel="noopener" class="read-more stretched-link"><span data-i18n="try">Try it now</span> <i class="bi bi-arrow-right"></i></a></div></div>
+<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200"><div class="service-item k-adam position-relative"><i class="bi bi-mic-fill icon"></i><span class="tg" data-i18n="stAvail"></span><h3>Adam</h3><p data-i18n="adamP"></p><a href="https://adam-nexlova.vercel.app" target="_blank" rel="noopener" class="read-more stretched-link"><span data-i18n="try">Try it now</span> <i class="bi bi-arrow-right"></i></a></div></div>
+<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300"><div class="service-item k-men position-relative"><i class="bi bi-mortarboard-fill icon"></i><span class="tg" data-i18n="stDev"></span><h3>Mentora</h3><p data-i18n="mentoraP"></p><span class="read-more" data-i18n="soon">Coming soon</span></div></div>
+<div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400"><div class="service-item k-daw position-relative"><i class="bi bi-building icon"></i><span class="tg" data-i18n="stDev"></span><h3>Dawwar</h3><p data-i18n="dawwarP"></p><span class="read-more" data-i18n="soon">Coming soon</span></div></div>
+</div></div></section>
+
+<section id="research" class="services section">
+<div class="container section-title" data-aos="fade-up"><h2 data-i18n="rKicker"></h2><p data-i18n-html="rTitle"></p></div>
+<div class="container"><p class="text-center mb-5 mx-auto" style="max-width:760px" data-i18n="rLead"></p><div class="row gy-4">
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="service-item k-rob"><i class="bi bi-cpu icon"></i><h3 data-i18n="r1h"></h3><p data-i18n="r1"></p></div></div>
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="service-item k-res"><i class="bi bi-diagram-2 icon"></i><h3 data-i18n="r2h"></h3><p data-i18n="r2"></p></div></div>
+<div class="col-lg-4" data-aos="fade-up" data-aos-delay="300"><div class="service-item k-men"><i class="bi bi-robot icon"></i><h3 data-i18n="p4t"></h3><p data-i18n="p4p"></p></div></div>
+</div></div></section>
+
+<section id="team" class="team section light-background"><div class="container section-title" data-aos="fade-up"><h2 data-i18n="lKicker"></h2><p>Ahmed Atef Souliman</p></div>
+<div class="container" data-aos="fade-up"><div class="glass founder"><div class="av">AS</div><div><h3 class="mb-1 text-white">Ahmed Atef Souliman</h3><div class="mb-2" style="color:var(--aqua)" data-i18n="lRole"></div><p class="mb-2" data-i18n="lP"></p><span class="badge-n" data-i18n="lc1" style="margin:0 .3rem 0 0"></span><span class="badge-n" data-i18n="lc2" style="margin:0 .3rem 0 0"></span><span class="badge-n" data-i18n="lc3" style="margin:0"></span></div></div></div></section>
+
+<section class="cta-band"><div class="container" data-aos="zoom-in"><h2 data-i18n-html="cTitle"></h2><p class="fs-5" data-i18n="cP"></p><a href="#contact" data-i18n="ctaContact">Get in touch</a></div></section>
+
+<section id="contact" class="contact section"><div class="container section-title" data-aos="fade-up"><h2 data-i18n="navc">Contact</h2><p>nexlovaa@gmail.com</p></div>
+<div class="container" data-aos="fade-up" data-aos-delay="100"><div class="row gy-4">
+<div class="col-lg-6"><div class="row gy-4">
+<div class="col-md-6"><div class="info-item"><i class="bi bi-envelope"></i><h3>Email</h3><p><a href="mailto:nexlovaa@gmail.com">nexlovaa@gmail.com</a></p></div></div>
+<div class="col-md-6"><div class="info-item"><i class="bi bi-whatsapp"></i><h3>WhatsApp</h3><p><a href="https://wa.me/201036951601" target="_blank" rel="noopener">wa.me/201036951601</a></p></div></div>
+<div class="col-md-6"><div class="info-item"><i class="bi bi-linkedin"></i><h3>LinkedIn</h3><p><a href="https://www.linkedin.com/company/nexlova-ai/" target="_blank" rel="noopener">nexlova-ai</a></p></div></div>
+<div class="col-md-6"><div class="info-item"><i class="bi bi-instagram"></i><h3>Instagram</h3><p><a href="https://www.instagram.com/nexlova_" target="_blank" rel="noopener">@nexlova_</a></p></div></div>
+</div></div>
+<div class="col-lg-6"><div class="php-email-form p-4"><div class="row gy-3">
+<div class="col-12"><input type="text" id="fn" class="form-control" data-i18n-ph="fName" placeholder="Name"></div>
+<div class="col-12"><textarea id="fm" class="form-control" rows="6" data-i18n-ph="fMsg" placeholder="Message"></textarea></div>
+<div class="col-12 text-center"><a class="send" id="send" href="mailto:nexlovaa@gmail.com" data-i18n="fSend">Send by email</a></div>
+</div></div></div></div></div></section>
+</main>
+
+<footer id="footer" class="footer"><div class="container footer-top"><div class="row gy-4">
+<div class="col-lg-6 footer-about"><a href="#hero" class="d-flex align-items-center"><span class="sitename">NEXLOVA</span></a><p class="mt-3" data-i18n="heroDesc"></p></div>
+<div class="col-lg-6"><h4>Follow</h4><div class="social-links d-flex">
+<a href="https://www.facebook.com/share/1B7cRdXBmz/?mibextid=wwXIfr" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+<a href="https://www.instagram.com/nexlova_" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+<a href="https://www.linkedin.com/company/nexlova-ai/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+<a href="https://wa.me/201036951601" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a></div></div>
+</div></div>
+<div class="container copyright text-center mt-4"><p data-i18n="copy"></p><div class="credits">Design demo built on the FlexStart template by <a href="https://bootstrapmade.com/">BootstrapMade</a>. Live site: nexlova.space</div></div></footer>
+<a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@srexi/purecounterjs@1.5.0/dist/purecounter_vanilla.js"></script>
+<script>
+const T = {
+en: {
+demo:"Design demo. The live site is nexlova.space",
+nav1:"Home",nav2:"About",nav3:"Leadership",nav4:"Projects",nav5:"Future Projects",navc:"Contact",
+badge:"AI Systems • Products • Research",
+heroDesc:"Nexlova develops advanced AI products, intelligent systems, and future-ready technologies designed to expand human potential.",
+ctaProducts:"See our products",ctaContact:"Get in touch",
+dashSub:"Connected products for a smarter future",dashAll:"All products",
+stAvail:"Available now",stDev:"In development",stRes:"Research phase",
+thProduct:"Product",thWhat:"What it does",thStatus:"Status",
+dNour:"Customer replies, 24/7",dAdam:"Voice agents that answer calls",dMentora:"Mentorship platform for learners",dDawwar:"3D virtual office with AI employees",dRobot:"Robots that see, move and help",
+pKicker:"The Nexlova perspective",pTitle:"Building technology with a <span>long-term vision.</span>",
+pLead:"Nexlova builds intelligent products, advanced systems, and future-ready experiences that connect thoughtful research with practical impact.",
+pt1h:"Intelligence from the start",pt1:"Every product begins with a clear problem and a smarter way to solve it.",
+pt2h:"Systems that work together",pt2:"We create connected products that become more useful as they grow with you.",
+pt3h:"Built for what is next",pt3:"Research, design, and engineering come together to make the future feel practical.",
+bTitle:"What We’re <span>Building</span>",
+nourP:"Automatically replies to customers, answers questions, explains products and services, and keeps your business responsive 24/7.",
+adamP:"AI-powered voice agents that answer calls, talk naturally with customers, handle inquiries, and provide support around the clock.",
+mentoraP:"An intelligent mentorship platform that helps learners connect with the right guidance, discover mentors, and turn goals into a clear path forward.",
+dawwarP:"A 3D virtual office where a team of AI employees speaks Egyptian Arabic, works alongside you, and takes on your tasks, built for small business owners in Egypt.",
+learn:"Learn more",try:"Try it now",soon:"Coming soon",
+rKicker:"Research & exploration",rTitle:"Exploring the limits of <span>intelligence.</span>",
+rLead:"Our research follows the full path of artificial intelligence, from foundational models and applied systems to the questions that still have no answers.",
+r1h:"Foundational models",r1:"Exploring models with broader context, stronger reasoning, and better awareness.",
+r2h:"Autonomous systems",r2:"Building intelligent systems that can plan, adapt, and act over longer periods of time.",
+p4t:"Future Robotics",p4p:"Real-world intelligent robots that see, understand, move, and interact with people to provide practical everyday assistance.",
+aKicker:"About Nexlova",aTitle:"Building intelligent technology",
+aP1:"Nexlova is an AI-driven technology company focused on building intelligent products that solve real-world problems.",
+vTitle:"Our Vision",vP:"To build a future where intelligent technology is accessible, useful, and seamlessly integrated into everyday life.",
+wbTitle:"What We Build",wb1:"AI-powered products",wb2:"Business automation solutions",wb3:"Intelligent customer support systems",wb4:"AI-powered productivity solutions",wb5:"Custom software and digital experiences",
+lKicker:"The people behind Nexlova",lRole:"Founder &amp; Chief Executive Officer",
+lP:"Ahmed Atef Souliman founded Nexlova to build useful, human-centered technology. As CEO, he guides the company’s vision, product direction, and commitment to turning ambitious ideas into meaningful digital experiences.",
+lc1:"Founder",lc2:"Chief Executive Officer",lc3:"Vision &amp; Product",
+cTitle:"Shall we build the <span>future together?</span>",
+cP:"Whether you are interested in our products, want to partner with us, or simply want to learn more, we would love to hear from you.",
+fName:"Name",fMsg:"Message",fSend:"Send by email",
+copy:"© 2026 Nexlova. All Rights Reserved."},
+ar: {
+demo:"نسخة تجريبية للتصميم. الموقع الحالي هو nexlova.space",
+nav1:"الرئيسية",nav2:"عن Nexlova",nav3:"الإدارة",nav4:"المشاريع",nav5:"المشاريع القادمة",navc:"تواصل معنا",
+badge:"أنظمة ذكاء اصطناعي • منتجات • أبحاث",
+heroDesc:"تطوّر Nexlova منتجات ذكاء اصطناعي متقدمة وأنظمة ذكية وتقنيات مستقبلية مصممة لتوسيع إمكانات الإنسان.",
+ctaProducts:"شاهد منتجاتنا",ctaContact:"تواصل معنا",
+dashSub:"منتجات مترابطة لمستقبل أكثر ذكاءً",dashAll:"كل المنتجات",
+stAvail:"متاح الآن",stDev:"قيد التطوير",stRes:"مرحلة البحث",
+thProduct:"المنتج",thWhat:"ماذا يفعل",thStatus:"الحالة",
+dNour:"ردود على العملاء طوال اليوم",dAdam:"وكلاء صوتيون يردون على المكالمات",dMentora:"منصة إرشاد للمتعلمين",dDawwar:"مكتب افتراضي ثلاثي الأبعاد بموظفين أذكياء",dRobot:"روبوتات ترى وتتحرك وتساعد",
+pKicker:"رؤية Nexlova",pTitle:"نبني تكنولوجيا برؤية <span>طويلة المدى.</span>",
+pLead:"تطوّر Nexlova منتجات ذكية وأنظمة متقدمة وتجارب مستقبلية تربط بين البحث الواعي والتأثير العملي.",
+pt1h:"الذكاء من البداية",pt1:"يبدأ كل منتج بمشكلة واضحة وطريقة أذكى لحلها.",
+pt2h:"أنظمة تعمل معًا",pt2:"نصنع منتجات مترابطة تصبح أكثر فائدة كلما تطورت معك.",
+pt3h:"مصممة لما هو قادم",pt3:"نجمع البحث والتصميم والهندسة لجعل المستقبل عمليًا وقريبًا.",
+bTitle:"ما <span>نبنيه</span>",
+nourP:"يرد تلقائيًا على العملاء ويجيب عن الأسئلة ويشرح المنتجات والخدمات ويحافظ على استجابة نشاطك التجاري طوال اليوم.",
+adamP:"وكلاء صوتيون بالذكاء الاصطناعي يردون على المكالمات ويتحدثون مع العملاء بشكل طبيعي ويتعاملون مع الاستفسارات على مدار الساعة.",
+mentoraP:"منصة إرشاد وتوجيه ذكية تساعد المتعلمين على الوصول إلى التوجيه المناسب، واكتشاف المرشدين، وتحويل أهدافهم إلى طريق واضح للتقدم.",
+dawwarP:"مكتب افتراضي ثلاثي الأبعاد يضم فريقًا من موظفي ذكاء اصطناعي يتحدثون المصرية، يعملون معك ويتولّون مهامك، مصمم لأصحاب المشاريع والمتاجر الصغيرة في مصر.",
+learn:"اعرف المزيد",try:"جرّبه الآن",soon:"قريبًا",
+rKicker:"الأبحاث والاستكشاف",rTitle:"نستكشف حدود <span>الذكاء.</span>",
+rLead:"يتتبع بحثنا المسار الكامل للذكاء الاصطناعي، من النماذج التأسيسية والأنظمة التطبيقية إلى الأسئلة التي لا تزال بلا إجابات.",
+r1h:"النماذج التأسيسية",r1:"نستكشف نماذج بسياق أوسع وقدرة أقوى على الاستدلال ووعي أفضل.",
+r2h:"الأنظمة المستقلة",r2:"نبني أنظمة ذكية تستطيع التخطيط والتكيف والتصرف لفترات زمنية أطول.",
+p4t:"الروبوتات المستقبلية",p4p:"روبوتات ذكية واقعية ترى وتفهم وتتحرك وتتفاعل مع الناس لتقديم مساعدة عملية في الحياة اليومية.",
+aKicker:"عن Nexlova",aTitle:"نبني تكنولوجيا ذكية",
+aP1:"Nexlova شركة تقنية تعتمد على الذكاء الاصطناعي وتركز على بناء منتجات ذكية تحل مشكلات واقعية.",
+vTitle:"رؤيتنا",vP:"بناء مستقبل تكون فيه التكنولوجيا الذكية متاحة ومفيدة ومندمجة بسلاسة في الحياة اليومية.",
+wbTitle:"ما نبنيه",wb1:"منتجات مدعومة بالذكاء الاصطناعي",wb2:"حلول أتمتة الأعمال",wb3:"أنظمة ذكية لدعم العملاء",wb4:"حلول إنتاجية ذكية",wb5:"برمجيات وتجارب رقمية مخصصة",
+lKicker:"الفريق خلف Nexlova",lRole:"المؤسس والرئيس التنفيذي",
+lP:"أسس أحمد عاطف سليمان Nexlova لبناء تكنولوجيا مفيدة تضع الإنسان في المقام الأول. وبصفته الرئيس التنفيذي، يقود رؤية الشركة واتجاه منتجاتها والتزامها بتحويل الأفكار الطموحة إلى تجارب رقمية مؤثرة.",
+lc1:"المؤسس",lc2:"الرئيس التنفيذي",lc3:"الرؤية والمنتج",
+cTitle:"هل نبني <span>المستقبل معًا؟</span>",
+cP:"سواء كنت مهتمًا بمنتجاتنا، أو ترغب في شراكة، أو تريد معرفة المزيد عنا، يسعدنا أن نسمع منك.",
+fName:"الاسم",fMsg:"الرسالة",fSend:"أرسل بالبريد",
+copy:"© 2026 Nexlova. جميع الحقوق محفوظة."},
+de: {
+demo:"Design-Demo. Die aktuelle Website ist nexlova.space",
+nav1:"Startseite",nav2:"Über uns",nav3:"Führung",nav4:"Projekte",nav5:"Zukünftige Projekte",navc:"Kontakt",
+badge:"KI-Systeme • Produkte • Forschung",
+heroDesc:"Nexlova entwickelt fortschrittliche KI-Produkte, intelligente Systeme und zukunftsfähige Technologien, die menschliche Möglichkeiten erweitern.",
+ctaProducts:"Unsere Produkte",ctaContact:"Kontakt aufnehmen",
+dashSub:"Vernetzte Produkte für eine intelligentere Zukunft",dashAll:"Alle Produkte",
+stAvail:"Jetzt verfügbar",stDev:"In Entwicklung",stRes:"Forschungsphase",
+thProduct:"Produkt",thWhat:"Was es tut",thStatus:"Status",
+dNour:"Kundenantworten rund um die Uhr",dAdam:"Sprachagenten, die Anrufe beantworten",dMentora:"Mentoring-Plattform für Lernende",dDawwar:"Virtuelles 3D-Büro mit KI-Mitarbeitern",dRobot:"Roboter, die sehen, sich bewegen und helfen",
+pKicker:"Die Nexlova-Perspektive",pTitle:"Technologie mit einer <span>langfristigen Vision.</span>",
+pLead:"Nexlova entwickelt intelligente Produkte, fortschrittliche Systeme und zukunftsfähige Erlebnisse, die Forschung mit praktischer Wirkung verbinden.",
+pt1h:"Intelligenz von Anfang an",pt1:"Jedes Produkt beginnt mit einem klaren Problem und einem intelligenteren Lösungsweg.",
+pt2h:"Systeme, die zusammenspielen",pt2:"Wir entwickeln vernetzte Produkte, die mit Ihnen wachsen und immer nützlicher werden.",
+pt3h:"Für das Morgen entwickelt",pt3:"Forschung, Design und Engineering machen gemeinsam die Zukunft praktisch erlebbar.",
+bTitle:"Was wir <span>entwickeln</span>",
+nourP:"Antwortet automatisch Kunden, beantwortet Fragen, erklärt Produkte und Dienstleistungen und hält Ihr Unternehmen rund um die Uhr erreichbar.",
+adamP:"KI-gestützte Sprachagenten, die Anrufe beantworten, natürlich mit Kunden sprechen und rund um die Uhr Support leisten.",
+mentoraP:"Eine intelligente Mentoring-Plattform, die Lernende mit passender Begleitung verbindet, Mentoren entdecken lässt und Ziele in einen klaren Entwicklungsweg verwandelt.",
+dawwarP:"Ein virtuelles 3D-Büro, in dem ein Team aus KI-Mitarbeitern Ägyptisch-Arabisch spricht, mit Ihnen zusammenarbeitet und Ihre Aufgaben übernimmt, entwickelt für kleine Unternehmen in Ägypten.",
+learn:"Mehr erfahren",try:"Jetzt testen",soon:"Demnächst",
+rKicker:"Forschung & Erkundung",rTitle:"Die Grenzen der <span>Intelligenz</span> erkunden.",
+rLead:"Unsere Forschung folgt dem gesamten Weg der künstlichen Intelligenz, von Grundlagenmodellen und praktischen Systemen bis zu offenen Fragen.",
+r1h:"Grundlagenmodelle",r1:"Wir erforschen Modelle mit breiterem Kontext, stärkerem Denken und besserem Bewusstsein.",
+r2h:"Autonome Systeme",r2:"Wir entwickeln intelligente Systeme, die über längere Zeit planen, sich anpassen und handeln können.",
+p4t:"Zukünftige Robotik",p4p:"Intelligente Roboter für die reale Welt, die sehen, verstehen, sich bewegen und mit Menschen interagieren.",
+aKicker:"Über Nexlova",aTitle:"Intelligente Technologie entwickeln",
+aP1:"Nexlova ist ein KI-getriebenes Technologieunternehmen, das intelligente Produkte für reale Probleme entwickelt.",
+vTitle:"Unsere Vision",vP:"Eine Zukunft, in der intelligente Technologie zugänglich, nützlich und nahtlos in den Alltag integriert ist.",
+wbTitle:"Was wir entwickeln",wb1:"KI-gestützte Produkte",wb2:"Lösungen zur Geschäftsautomatisierung",wb3:"Intelligente Kundensupport-Systeme",wb4:"KI-gestützte Produktivitätslösungen",wb5:"Individuelle Software und digitale Erlebnisse",
+lKicker:"Die Menschen hinter Nexlova",lRole:"Gründer &amp; Geschäftsführer",
+lP:"Ahmed Atef Souliman gründete Nexlova, um nützliche, menschenzentrierte Technologie zu entwickeln. Als CEO gestaltet er die Vision, die Produktrichtung und den Anspruch des Unternehmens, ambitionierte Ideen in bedeutsame digitale Erlebnisse zu verwandeln.",
+lc1:"Gründer",lc2:"Geschäftsführer",lc3:"Vision &amp; Produkt",
+cTitle:"Sollen wir die <span>Zukunft gemeinsam bauen?</span>",
+cP:"Ob Sie sich für unsere Produkte interessieren, mit uns zusammenarbeiten oder mehr erfahren möchten: Wir freuen uns, von Ihnen zu hören.",
+fName:"Name",fMsg:"Nachricht",fSend:"Per E-Mail senden",
+copy:"© 2026 Nexlova. Alle Rechte vorbehalten."}
+};
+const X={en:{pTitleShort:"Intelligence, built to last.",sProd:"Products",sLang:"Languages",sSup:"Always on"},ar:{pTitleShort:"ذكاء مبني ليدوم.",sProd:"منتجات",sLang:"لغات",sSup:"متاح دائمًا"},de:{pTitleShort:"Intelligenz, gebaut für die Zukunft.",sProd:"Produkte",sLang:"Sprachen",sSup:"Immer erreichbar"}};
+Object.keys(T).forEach(k=>Object.assign(T[k],X[k]));
+function apply(l){const d=T[l]||T.en;
+ document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(e=>{const v=d[e.dataset.i18n||e.dataset.i18nHtml];if(v!==undefined)e.innerHTML=v;});
+ document.querySelectorAll('[data-i18n-ph]').forEach(e=>{const v=d[e.dataset.i18nPh];if(v)e.placeholder=v;});
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));
+ try{localStorage.setItem('nexlova-demo2-lang',l)}catch(e){}}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.lang)));
+const q=new URLSearchParams(location.search).get('lang');let s=null;try{s=localStorage.getItem('nexlova-demo2-lang')}catch(e){}
+apply(q||s||'en');
+const fn=document.getElementById('fn'),fm=document.getElementById('fm'),sd=document.getElementById('send');
+function mk(){sd.href='mailto:nexlovaa@gmail.com?subject='+encodeURIComponent('Nexlova website'+(fn.value?' - '+fn.value:''))+'&body='+encodeURIComponent(fm.value);}
+fn.addEventListener('input',mk);fm.addEventListener('input',mk);
+/* FlexStart template behaviours */
+const tg=document.querySelector('.mobile-nav-toggle');
+function nav(){document.body.classList.toggle('mobile-nav-active');tg.classList.toggle('bi-list');tg.classList.toggle('bi-x');}
+tg.addEventListener('click',nav);
+document.querySelectorAll('#navmenu a').forEach(a=>a.addEventListener('click',()=>{if(document.body.classList.contains('mobile-nav-active'))nav();}));
+const st=document.querySelector('.scroll-top');
+function sc(){document.body.classList.toggle('scrolled',scrollY>100);st.classList.toggle('active',scrollY>100);}
+addEventListener('scroll',sc);addEventListener('load',sc);
+st.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+AOS.init({duration:600,easing:'ease-in-out',once:true,mirror:false,disable:location.search.indexOf('static')>-1});
+new PureCounter();
+if(location.search.indexOf('static')>-1){const z=document.createElement('style');z.textContent='.hero{min-height:760px!important}';document.head.appendChild(z);}
+</script>
+</body></html>
