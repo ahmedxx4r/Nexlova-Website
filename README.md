@@ -10,7 +10,7 @@
 
 ## المميزات
 
-- عرض منتجات Nexlova مع حالة كل منتج كما هي: نور (متاح الآن)، آدم (متاح الآن)، Mentora ودوّار (قيد التطوير)، وأبحاث الروبوتات (مرحلة بحثية)
+- عرض منتجات Nexlova مع حالة كل منتج كما هي: نور (متاح الآن)، آدم (متاح الآن)، GetUp ودوّار (قيد التطوير)، وأبحاث الروبوتات (مرحلة بحثية)
 - نور: شات بوت للمحلات يرد على العملاء تلقائيًا على مدار الساعة ويستقبل الطلبات
 - آدم: مساعد صوتي يعمل على واتساب بالصوت والكتابة؛ يخطط للحجوزات والتذكيرات ومكالمات الشغل وجمع المعلومات، ويطلب تأكيد صاحب الحساب قبل أي إجراء خارجي — والمكالمات الهاتفية الحقيقية غير متاحة بعد
 - أقسام واضحة: الرئيسية، عن Nexlova، المشاريع، مشاريع مستقبلية، القيادة، والتواصل (بريد إلكتروني وواتساب ولينكدإن وفيسبوك)
@@ -29,7 +29,7 @@ Shops and businesses lose messages and orders when nobody is available to reply 
 
 ## Features
 
-- Nexlova's products with their actual status: Nour (available now), Adam (available now), Mentora and Dawwar (in development), and robotics research (research phase)
+- Nexlova's products with their actual status: Nour (available now), Adam (available now), GetUp and Dawwar (in development), and robotics research (research phase)
 - Nour: a shop chatbot that replies to customers automatically around the clock and takes orders
 - Adam: a voice assistant working on WhatsApp by voice and text; it plans bookings, reminders, work calls, and information gathering, and asks the account owner for confirmation before any external action — real phone calls are not yet available
 - Clear sections: Home, About Nexlova, Projects, Future Projects, Leadership, and Contact (email, WhatsApp, LinkedIn, and Facebook)
